@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ANIME DESTINY CARD · Édition Tactique</title>
+<link rel="stylesheet" href="style_1.css">
+</head>
+<body>
+<div class="container" id="hub">
+  <header class="hud-top">
+    <div class="brand-box">
+      <h1>ANIME <b>DESTINY</b> CARD</h1>
+      <div class="sub">⚡ Forge ton deck · Défie le destin</div>
+    </div>
+    <div class="stats-bar">
+      <div id="s-total" class="stat-pill"></div>
+      <div id="s-adv" class="stat-pill"></div>
+      <div id="s-cr" class="stat-pill"></div>
+      <div id="s-ds" class="stat-pill"></div>
+    </div>
+  </header>
+
+  <section id="lobby" class="lobby-hero"></section>
+
+  <button class="coltab" id="coltab" type="button">
+    <div>
+      <span>🗂️ COLLECTION COMPLÈTE</span>
+      <span class="col-sub" id="col-sub">Parcourir les cartes par rareté et choisir ton champion</span>
+    </div>
+    <span style="font-size:1.3rem">▸</span>
+  </button>
+
+  <nav class="tabs">
+    <button type="button" data-panel="p-shop">🛒 Boutique</button>
+    <button type="button" data-panel="p-tr">🏆 Succès</button>
+    <button type="button" id="sv">💾 Sauvegarder</button>
+  </nav>
+
+  <section class="daily">
+    <button id="daily" type="button">🎁 TIRAGE QUOTIDIEN</button>
+    <div id="daily-s" class="daily-s"></div>
+    <button id="paid" type="button"></button>
+    <button class="idot" id="idot" type="button" aria-label="Probabilités et effets">i</button>
+  </section>
+</div>
+
+<!-- PAGE DÉDIÉE À L'AVENTURE EN COURS -->
+<div id="adv-page" hidden aria-live="polite">
+  <div class="adv-wrap">
+    <div class="adv-topbar">
+      <div class="adv-arc" id="adv-arc"></div>
+      <div class="adv-prog" id="adv-prog"></div>
+    </div>
+    <div id="quest" class="adv-stage"></div>
+    <div id="adv-hud" class="adv-status"></div>
+  </div>
+</div>
+
+<div id="p-shop" class="panel" hidden><h2>Boutique</h2><div id="shop" class="shop"></div></div>
+<div id="p-tr" class="panel" hidden><h2>Succès</h2><div id="trs" class="shop"></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script id="adc-core" src="script_1.js"></script>
+
+<script src="pool_data.js"></script>
+<script src="engine_1.js"></script>
+<script src="engine_2.js"></script>
+<script src="engine_3.js"></script>
+<script src="engine_4.js"></script>
+<script src="engine_5.js"></script>
+
+<link rel="stylesheet" href="style_2.css">
+
+<script id="adc-studio" src="script_3.js"></script>
+</body>
+</html>
