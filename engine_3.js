@@ -59,10 +59,10 @@ function renderTr(){
 
 function ui(){
   const ids=Object.keys(state.owned);
-  $('s-total').textContent=`🃏 ${ids.length}/${POOL.length}`;
-  $('s-duel').textContent=`⚔️ ${state.duel.wins} V · ${state.duel.losses} D`;
-  $('s-cr').textContent=`💰 ${fm(state.cr)}`;
-  $('s-ds').textContent=`🔥 Série ${state.ds||0}`;
+  $('s-total').textContent=`${ids.length}/${POOL.length} cartes`;
+  $('s-duel').textContent=`${state.duel.wins} V · ${state.duel.losses} D`;
+  $('s-cr').textContent=`${fm(state.cr)} crédits`;
+  $('s-ds').textContent=`Série ${state.ds||0}`;
   const cs=$('col-sub');
   if(cs) cs.textContent=`${ids.length} cartes débloquées sur ${POOL.length} · Clique pour parcourir par rareté`;
   renderShop();

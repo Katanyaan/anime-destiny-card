@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>ANIME DESTINY CARD · Édition Tactique</title>
+<title>Anime Destiny Card · Arène Néon</title>
 <link rel="stylesheet" href="style_1.css">
 <link rel="stylesheet" href="duel.css">
 </head>
@@ -11,6 +11,7 @@
 <div class="container" id="hub">
   <header class="hud-top">
     <div class="brand-box">
+      <span class="neon-identity" aria-hidden="true">ADC <i></i> QG</span>
       <h1>ANIME <b>DESTINY</b> CARD</h1>
       <div class="sub">⚡ Forme ton trio · Défie l’arène</div>
     </div>
@@ -26,7 +27,7 @@
 
   <button class="coltab" id="coltab" type="button">
     <div>
-      <span>🗂️ COLLECTION COMPLÈTE</span>
+      <span>Collection complète</span>
       <span class="col-sub" id="col-sub">Parcourir les cartes et choisir ta tête d’équipe</span>
     </div>
     <span style="font-size:1.3rem">▸</span>
@@ -34,13 +35,13 @@
 
   <nav class="tabs">
     <button type="button" id="open-album">Album par séries</button>
-    <button type="button" data-panel="p-shop">🛒 Boutique</button>
-    <button type="button" data-panel="p-tr">🏆 Succès</button>
-    <button type="button" data-panel="p-save">💾 Sauvegarde</button>
+    <button type="button" data-panel="p-shop">Boutique</button>
+    <button type="button" data-panel="p-tr">Succès</button>
+    <button type="button" data-panel="p-save">Sauvegarde</button>
   </nav>
 
   <section class="daily">
-    <button id="daily" type="button">🎁 TIRAGE QUOTIDIEN</button>
+    <button id="daily" type="button">Tirage quotidien</button>
     <div id="daily-s" class="daily-s"></div>
     <button id="paid" type="button"></button>
     <button class="idot" id="idot" type="button" aria-label="Probabilités des tirages">i</button>
@@ -57,11 +58,12 @@
     <span class="adc-mode" id="duel-mode">3 contre 3 <i></i> BOT</span>
     <button class="adc-sound" id="duel-sound" type="button" aria-label="Son du combat" aria-pressed="false" title="Son du combat">Son : non</button>
   </header>
+  <div class="adc-arena-layout">
   <div class="adc-field">
-    <div class="adc-duel-phase"><span id="duel-round"></span><p class="adc-turn" id="duel-turn" role="status" tabindex="-1"></p></div>
-    <span class="adc-versus" aria-hidden="true"><b>VS</b></span>
-    <div class="adc-arena-grid" id="duel-fighters"></div>
-    <div class="adc-reserves" id="duel-reserves"></div>
+    <div class="neon-board" id="duel-fighters">
+      <div class="adc-reserves" id="duel-reserves"></div>
+      <div class="neon-divide"><div class="adc-duel-phase"><span id="duel-round"></span><p class="adc-turn" id="duel-turn" role="status" tabindex="-1"></p></div></div>
+    </div>
     <p id="duel-event" class="adc-event" role="status"></p>
   </div>
   <section id="duel-intro" class="adc-intro" aria-label="Présentation du duel" hidden>
@@ -96,8 +98,9 @@
     <span id="duel-saved" role="status"></span>
   </section>
   <section class="log2 adc-arena-log" id="duel-log-panel" aria-labelledby="duel-log-title">
-    <h2 id="duel-log-title">Dernières actions</h2><ol id="duel-log"></ol>
+    <h2 id="duel-log-title">Carnet des combats</h2><ol id="duel-log"></ol>
   </section>
+  </div>
 </section>
 
 <div id="p-shop" class="panel" hidden><h2>Boutique</h2><p class="adc-shop-note">Les bonus s’appliquent uniquement aux tirages supplémentaires, jamais aux duels.</p><div id="shop" class="shop"></div></div>
@@ -131,6 +134,7 @@
 <script src="save-ui.js"></script>
 
 <link rel="stylesheet" href="style_2.css">
+<link rel="stylesheet" href="neon-v5.css">
 
 <script id="adc-studio" src="script_3.js"></script>
 </body>

@@ -68,31 +68,59 @@
         match.view[side]=view;
       }
     }
-    if(!$('duel-fighters').children.length) $('duel-fighters').append(...sides.map(side=>match.view[side].root));
   }
   function reserves(allowed){
-    const region=$('duel-reserves');const groups=[];
-    for(const side of sides){
-      const s=match.game, pane=node('section','adc-reserve-side');pane.dataset.side=side;
-      const count=E.living(s.squads[side]);
-      pane.append(node('h3','',`${side==='player'?'Ton trio':'Trio rival'} · ${count}/3`));
-      const row=node('div','adc-reserve-roster');
-      s.squads[side].forEach((f,i)=>{
-        const active=i===s.active[side], action=`relay:${i}`;
-        const cell=node(side==='player'?'button':'div','adc-reserve');
-        cell.dataset.active=String(active);cell.dataset.ko=String(!f.hp);cell.dataset.slot=i;
-        cell.append(node('b','',shortText(f.name,24)),node('small','',!f.hp?'KO':active?`Actif · ${f.hp} PV`:`${f.hp} PV · ${f.focus} conc.`));
-        if(side==='player'){
-          cell.type='button';cell.disabled=!allowed.includes(action);
-          cell.setAttribute('aria-label',active?`${f.name}, en jeu, ${f.hp} PV`:f.hp?`Relais vers ${f.name}, ${f.hp} PV. Prend ton tour. La réserve entre avec +1 concentration et 2 de protection.`:`${f.name}, KO`);
-          cell.onclick=()=>resolve('player',action,match.id,match.game.step);
-        }
-        row.append(cell);
-      });
-      pane.append(row);if(side==='player')pane.append(node('small','adc-relay-count',`${s.relays.player} relais disponibles · un relais prend ton tour`));
-      groups.push(pane);
+    const region=$('duel-reserves'), s=match.game;
+    /* Reuse the board between moves. Swap its visual cards only when an active changes. */
+    const key=sides.map(side=>match.view[side].root.dataset.card).join('/');
+    const rebuild=match.reserveKey!==key;
+    if(rebuild){
+      const groups=[];
+      for(const side of ['bot','player']){
+        const pane=node('section','adc-reserve-side');pane.dataset.side=side;
+        pane.append(node('h3'));
+        const row=node('div','adc-reserve-roster');
+        s.squads[side].forEach((f,i)=>{
+          const shell=node('div','neon-unit');
+          const entry=match.roster[side][i], view=match.view[side];
+          const showingActive=view.root.dataset.card===f.id;
+          shell.dataset.lead=String(showingActive);
+          if(showingActive)shell.append(view.root);
+          else {
+            const portrait=node('div','neon-mini-portrait');
+            const display=cardFront(entry.card,side==='player'?(state.owned[f.id]?.n||1):1,entry.image.cloneNode());
+            display.querySelector('.desc')?.remove();portrait.append(display);
+            portrait.setAttribute('aria-hidden','true');shell.append(portrait);
+          }
+          const cell=node(side==='player'?'button':'div','adc-reserve');
+          cell.dataset.slot=i;if(showingActive)cell.classList.add('neon-active-reserve');
+          const caption=node('span','neon-unit-status');
+          caption.append(node('b','',shortText(f.name,24)),node('small'));cell.append(caption);
+          if(side==='player'){
+            cell.type='button';const action=`relay:${i}`;
+            cell.onclick=()=>resolve('player',action,match.id,match.game.step);
+          }
+          shell.append(cell);row.append(shell);
+        });
+        pane.append(row);if(side==='player')pane.append(node('small','adc-relay-count'));
+        groups.push(pane);
+      }
+      region.replaceChildren(...groups);match.reserveKey=key;
     }
-    region.replaceChildren(...groups);
+    for(const side of sides){
+      const pane=region.querySelector(`[data-side="${side}"]`), count=E.living(s.squads[side]);
+      pane.querySelector('h3').textContent=`${side==='player'?'Ton trio':'Trio rival'} · ${count}/3`;
+      s.squads[side].forEach((f,i)=>{
+        const active=i===s.active[side], cell=pane.querySelector(`.adc-reserve[data-slot="${i}"]`);
+        cell.parentElement.dataset.ko=cell.dataset.ko=String(!f.hp);cell.dataset.active=String(active);
+        cell.querySelector('small').textContent=!f.hp?'KO':active?`Actif · ${f.hp} PV`:`${f.hp} PV · ${f.focus} conc.`;
+        if(side==='player'){
+          cell.disabled=!allowed.includes(`relay:${i}`);
+          cell.setAttribute('aria-label',active?`${f.name}, en jeu, ${f.hp} PV`:f.hp?`Relais vers ${f.name}, ${f.hp} PV. Prend ton tour. La réserve entre avec +1 concentration et 2 de protection.`:`${f.name}, KO`);
+        }
+      });
+      if(side==='player')pane.querySelector('.adc-relay-count').textContent=`${s.relays.player} relais disponibles · un relais prend ton tour`;
+    }
   }
   function assists(moves){
     const area=$('duel-assists'), game=match.game;
@@ -234,7 +262,7 @@
     if(offline)match.log.push('Trio rival issu des illustrations incluses.');
     if(memory)for(const [previous,next] of memory.history)remember(previous,next);
     saveRun();
-    $('duel-fighters').replaceChildren();$('duel-replay-status').hidden=true;
+    $('duel-reserves').replaceChildren();$('duel-replay-status').hidden=true;
     $('toast').hidden=true;$('hub').hidden=true;arena.hidden=false;
     update();window.scrollTo({top:0,behavior:'instant'});
     if(match.intro)$('duel-start').focus({preventScroll:true});

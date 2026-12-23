@@ -6,7 +6,7 @@ const hms=ms=>{const s=Math.ceil(ms/1000);return [s/3600|0,s%3600/60|0,s%60].map
 function renderDaily(){
   const b=$('daily'), l=dLeft(), n=state.ds||0;
   b.disabled=l>0; b.classList.toggle('ready',l<=0);
-  b.textContent=l>0?'⏳ PROCHAIN TIRAGE · '+hms(l):'🎁 TIRAGE QUOTIDIEN GRATUIT';
+  b.textContent=l>0?'Prochain tirage · '+hms(l):'Tirage quotidien gratuit';
   $('daily-s').textContent=(dmsg?dmsg+' · ':'')+(l>0?'Reviens dans 24 h pour garder ta série.':'Une carte aléatoire · bonus série +'+Math.min(n+1,7)*20+' 💰');
   renderPaid();
 }
@@ -29,7 +29,7 @@ const PRICE=1000;
 function renderPaid(){
   const pb=$('paid'), ok=dLeft()>0;
   pb.disabled=!ok||state.cr<PRICE;
-  pb.textContent=!ok?'🔒 Tirage supplémentaire · disponible après ton tirage gratuit':'🎴 TIRAGE SUPPLÉMENTAIRE · '+fm(PRICE)+' 💰'+(state.cr<PRICE?' (crédits insuffisants)':'');
+  pb.textContent=!ok?'Tirage supplémentaire · après le tirage gratuit':'Tirage supplémentaire · '+fm(PRICE)+' 💰'+(state.cr<PRICE?' (crédits insuffisants)':'');
 }
 $('paid').onclick=()=>{
   if(dLeft()<=0||state.cr<PRICE) return;
@@ -62,8 +62,8 @@ document.querySelectorAll('.panel').forEach(p=>{
 });
 const pcr=()=>{
   const a=document.querySelector('#p-shop .pcr'), b=document.querySelector('#p-tr .pcr');
-  if(a) a.textContent='💰 '+fm(state.cr);
-  if(b) b.textContent='🏆 '+document.querySelectorAll('#trs .tr.on').length+' / '+document.querySelectorAll('#trs .tr').length;
+  if(a) a.textContent=fm(state.cr)+' crédits';
+  if(b) b.textContent=document.querySelectorAll('#trs .tr.on').length+' / '+document.querySelectorAll('#trs .tr').length;
 };
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{
   const p=$(b.dataset.panel);
@@ -78,7 +78,7 @@ let cur='common', colQ='', colSort='name';
 const normTxt=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const totStat=c=>{const v=stats(c);return v.atk+v.mag+v.def+v.mdef+v.dod;};
 const cp=document.createElement('div'); cp.id='cp'; cp.hidden=true;
-cp.innerHTML=`<button id="cpx" aria-label="Quitter la collection">${AR}</button><h2></h2><div class="sub"></div><nav id="cpt"></nav><div class="cp-tools"><input id="cp-q" type="search" placeholder="🔍 Rechercher un personnage ou un anime…" autocomplete="off" /><select id="cp-sort" aria-label="Trier les cartes"><option value="name">🔤 Nom (A → Z)</option><option value="rarity">💎 Rareté</option><option value="tot">⚡ Puissance totale</option><option value="atk">⚔️ Attaque</option><option value="mag">✨ Magie</option><option value="def">🛡️ Défense</option><option value="dod">💨 Esquive</option></select></div><div class="grid" id="cpg"></div>`;
+cp.innerHTML=`<button id="cpx" aria-label="Quitter la collection">${AR}</button><h2></h2><div class="sub"></div><nav id="cpt"></nav><div class="cp-tools"><input id="cp-q" type="search" placeholder="Rechercher un personnage ou un anime…" autocomplete="off" /><select id="cp-sort" aria-label="Trier les cartes"><option value="name">Nom (A → Z)</option><option value="rarity">Rareté</option><option value="tot">Puissance totale</option><option value="atk">Attaque</option><option value="mag">Magie</option><option value="def">Défense</option><option value="dod">Esquive</option></select></div><div class="grid" id="cpg"></div>`;
 document.body.appendChild(cp);
 cp.querySelector('#cp-q').oninput=e=>{colQ=e.target.value;paintCol();};
 cp.querySelector('#cp-sort').onchange=e=>{colSort=e.target.value;paintCol();};
@@ -155,4 +155,4 @@ addEventListener('keydown',e=>{
 
 ui(); renderDaily();
 if(!saveReadable) toast('⚠️ Sauvegarde indisponible. Les données d’origine ne seront pas écrasées.');
-else if(dLeft()<=0) setTimeout(()=>{if($('duel-screen').hidden && !document.querySelector('.panel:not([hidden]), #cp:not([hidden]), #ip:not([hidden]), .rv') && dLeft()<=0)toast('🎁 Ton tirage quotidien gratuit est prêt !');},700);
+else if(dLeft()<=0) setTimeout(()=>{if($('duel-screen').hidden && !document.querySelector('.panel:not([hidden]), #cp:not([hidden]), #ip:not([hidden]), .rv') && dLeft()<=0)toast('Ton tirage quotidien gratuit est prêt !');},700);

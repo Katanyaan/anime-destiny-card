@@ -1,4 +1,6 @@
-# Anime Destiny Card · Arène des trios
+# Anime Destiny Card · V5 Arène Néon
+
+La V5 change l’interface. Les deux trios se font face sur le plateau, avec les cartes actives au centre. Les cartes et les règles de la V4 restent inchangées.
 
 ## Lancer le jeu
 
@@ -33,4 +35,5 @@ L'**Album par séries** affiche les cartes manquantes et leurs voies d'obtention
 - `audit/audit-516.csv` : profil de chaque carte d'origine, avec sources et degré de confirmation. Dix-neuf variantes précises restent à confirmer ; leur personnage de base est sourcé.
 - `audit/illustrations-v4.csv` : vingt substitutions pour des illustrations qui ne montraient pas le bon personnage, et trois cas laissés en l'état. Seules les sources des vingt images changent ; les cadres et leurs réglages de cadrage sont conservés. Les fiches citées identifient la provenance, pas une licence de redistribution.
 - `audit/benchmark.md` : mécanique retenue, analogie de jeu et ce qui n'a pas été repris. `audit/verification-v4.md` : tests, mesures de simulation et limites.
+- `audit/verification-v5.md` : périmètre de la refonte, vérifications visuelles et limites.
 - Tests avec Node : `node --test tests/*.test.cjs`. Matrice de simulation reproductible : `node tests/simulate-balance.cjs`.
