@@ -23,29 +23,33 @@
     </div>
   </header>
 
-  <section id="lobby" class="lobby-hero"></section>
-
-  <button class="coltab" id="coltab" type="button">
-    <div>
-      <span>Collection complète</span>
-      <span class="col-sub" id="col-sub">Parcourir les cartes et choisir ta tête d’équipe</span>
-    </div>
-    <span style="font-size:1.3rem">▸</span>
-  </button>
-
-  <nav class="tabs">
-    <button type="button" id="open-album">Album par séries</button>
-    <button type="button" data-panel="p-shop">Boutique</button>
-    <button type="button" data-panel="p-tr">Succès</button>
-    <button type="button" data-panel="p-save">Sauvegarde</button>
+  <nav class="qg-nav" aria-label="Navigation du QG">
+    <button type="button" data-qg-target="qg-home" data-qg-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Accueil</span></button>
+    <button type="button" data-qg-target="pick-card" data-qg-edit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h7v11H3zM14 8h7v11h-7zM8.5 8V4h7v4"/></svg><span><span class="qg-nav-wide">Composer le trio</span><span class="qg-nav-small">Trio</span></span></button>
+    <button id="coltab" type="button" aria-describedby="col-sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v16H6zM3 6v16h13M9 8h7M9 12h7"/></svg><span>Collection</span></button>
+    <button type="button" data-qg-target="lobby-recruits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 17v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m9-12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm7 6v8m-4-4h8"/></svg><span><span class="qg-nav-wide">Bureau de recrutement</span><span class="qg-nav-small">Recrues</span></span></button>
+    <button type="button" data-qg-target="qg-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-7 0v6"/></svg><span>Options</span></button>
   </nav>
+  <span class="qg-sr" id="col-sub"></span>
 
-  <section class="daily">
-    <button id="daily" type="button">Tirage quotidien</button>
-    <div id="daily-s" class="daily-s"></div>
-    <button id="paid" type="button"></button>
-    <button class="idot" id="idot" type="button" aria-label="Probabilités des tirages">i</button>
-  </section>
+  <main class="qg-content" id="qg-home" tabindex="-1">
+    <section id="lobby" class="lobby-hero" aria-label="Quartier général"></section>
+    <section class="qg-options" id="qg-options" tabindex="-1" aria-labelledby="qg-options-title">
+      <h2 id="qg-options-title">Options et collection</h2>
+      <nav class="tabs" aria-label="Autres écrans">
+        <button type="button" id="open-album">Album par séries</button>
+        <button type="button" data-panel="p-shop">Boutique</button>
+        <button type="button" data-panel="p-tr">Succès</button>
+        <button type="button" data-panel="p-save">Sauvegarde</button>
+      </nav>
+      <section class="daily" aria-label="Tirages existants">
+        <button id="daily" type="button">Tirage quotidien</button>
+        <div id="daily-s" class="daily-s"></div>
+        <button id="paid" type="button"></button>
+        <button class="idot" id="idot" type="button" aria-label="Probabilités des tirages">i</button>
+      </section>
+    </section>
+  </main>
 </div>
 
 <section id="duel-screen" class="adc-arena" aria-labelledby="duel-title" hidden>
@@ -135,6 +139,7 @@
 
 <link rel="stylesheet" href="style_2.css">
 <link rel="stylesheet" href="neon-v5.css">
+<link rel="stylesheet" href="qg-v51.css">
 
 <script id="adc-studio" src="script_3.js"></script>
 </body>

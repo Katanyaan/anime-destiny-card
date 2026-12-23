@@ -1,12 +1,12 @@
-# Anime Destiny Card · V5 Arène Néon
+# Anime Destiny Card · V5.1 Quartier général Néon
 
-La V5 change l’interface. Les deux trios se font face sur le plateau, avec les cartes actives au centre. Les cartes et les règles de la V4 restent inchangées.
+La V5.1 habille le quartier général : navigation latérale sur ordinateur et en bas sur mobile, trio sur podiums, bouton doré pour lancer le duel et accès direct au bureau de recrutement. L’album, la boutique, les succès, la sauvegarde et les tirages restent accessibles dans **Options**. La V5 change l’interface de l’arène. Les deux trios se font face sur le plateau, avec les cartes actives au centre. Les cartes et les règles de la V4 restent inchangées.
 
 ## Lancer le jeu
 
 1. Sur ordinateur, décompresse entièrement le ZIP et ouvre `index.html` dans Chrome. Si le navigateur refuse la sauvegarde avec `file://`, lance `python -m http.server 8000 --bind 127.0.0.1` dans le dossier extrait, puis ouvre `http://127.0.0.1:8000/`.
 2. Une partie neuve commence avec Asta, Zoro et Noelle. **Composer le trio** choisit la tête d'équipe et l'ordre de remplacement. Trois formations peuvent être mémorisées. Une ancienne collection est conservée ; des cartes de prêt complètent l'équipe si elle est trop petite.
-3. Choisis ton rival et ta difficulté, puis **Jouer contre le bot**. L'écran VS reste en place jusqu'à ce que tu lances le duel. Tu joues le premier. L'actif adverse reçoit deux concentrations au départ.
+3. Choisis ton rival et ta difficulté, puis **Lancer le duel**. L'écran VS reste en place jusqu'à ce que tu lances le duel. Tu joues le premier. L'actif adverse reçoit deux concentrations au départ.
 
 Cette version est un jeu solo local. Pas de comptes, de paiement, de multijoueur ou de serveur de sauvegarde. Les crédits servent uniquement dans le jeu. Le dossier contient 49 illustrations ; les autres viennent du catalogue distant. Certaines compositions demandent Internet. Si les illustrations rivales distantes sont indisponibles, le jeu peut utiliser un trio constitué à partir des images fournies. Active le son dans l'arène si tu le veux ; il est coupé au départ.
 
@@ -36,4 +36,5 @@ L'**Album par séries** affiche les cartes manquantes et leurs voies d'obtention
 - `audit/illustrations-v4.csv` : vingt substitutions pour des illustrations qui ne montraient pas le bon personnage, et trois cas laissés en l'état. Seules les sources des vingt images changent ; les cadres et leurs réglages de cadrage sont conservés. Les fiches citées identifient la provenance, pas une licence de redistribution.
 - `audit/benchmark.md` : mécanique retenue, analogie de jeu et ce qui n'a pas été repris. `audit/verification-v4.md` : tests, mesures de simulation et limites.
 - `audit/verification-v5.md` : périmètre de la refonte, vérifications visuelles et limites.
+- `audit/verification-v51.md` : vérifications du QG et limites. `audit/jeu-original-tirages-et-boutique.md` : règles d’origine et différences déjà présentes avant la V5.1.
 - Tests avec Node : `node --test tests/*.test.cjs`. Matrice de simulation reproductible : `node tests/simulate-balance.cjs`.

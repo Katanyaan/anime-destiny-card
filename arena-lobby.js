@@ -48,7 +48,8 @@
       });
       b.disabled=state.cr<price||!saveReadable;
       b.setAttribute('aria-label',`Recruter ${c.name} pour ${fm(price)} crédits de jeu`);
-      box.append(mk('b',c.name),mk('span',format(c)),b);grid.append(box);
+      const art=mk('div',null,'qg-recruit-card');art.setAttribute('aria-hidden','true');art.append(cardFront(c,1));
+      box.append(art,mk('b',c.name),mk('span',format(c)),b);grid.append(box);
     }
   }
   function careerBoard(target){
@@ -144,18 +145,22 @@
     dialog.addEventListener('close',()=>dialog.remove()); document.body.append(dialog); redraw(); dialog.showModal();
   }
   function render(){
-    const lobby=$('lobby'), group=form(), lead=group[0]?.card, paused=window.AdcArena?.canResume(), level=P.LEVELS[state.career.level], next=P.LEVELS[P.unlocked(state.career)+1];
-    lobby.innerHTML=`<div class="lobby-card-slot" id="lobby-card"></div><div class="lobby-info">
-      <span class="lobby-kicker">Arène · 3 contre 3</span>
-      <h2 class="lobby-title">Arène des trios</h2>
-      <div id="lobby-rank" class="adc-rank"></div><div class="adc-lobby-team" id="lobby-team"></div>
-      <div class="lobby-actions"><button class="btn-go" id="go" type="button">Jouer contre le bot</button>
-      <button class="btn-sec" id="pick-card" type="button">Composer le trio</button></div>
-      <div class="adc-rivals" id="lobby-rivals"></div>
-      <section class="adc-target" id="lobby-target" aria-label="Prochaine récompense et carte visée"></section>
+    const lobby=$('lobby'), group=form(), paused=window.AdcArena?.canResume(), level=P.LEVELS[state.career.level], next=P.LEVELS[P.unlocked(state.career)+1];
+    lobby.innerHTML=`<section class="qg-team" aria-labelledby="qg-team-title">
+      <header class="qg-sector"><span>01 · TON ESCOUADE</span><h2 id="qg-team-title">Ton trio</h2><p id="qg-team-line">Une tête. Deux réserves.</p></header>
+      <div class="adc-lobby-team" id="lobby-team"></div>
+      <button class="btn-sec" id="pick-card" type="button">Modifier le trio</button>
+      </section>
+      <section class="lobby-info qg-challenge" aria-labelledby="qg-duel-title">
+      <header class="qg-sector"><span>02 · FACE AU BOT</span><h2 id="qg-duel-title">Défier l’arène</h2><p>Arène des trios · 3 contre 3</p></header>
+      <div class="lobby-actions"><button class="btn-go" id="go" type="button">Lancer le duel</button></div>
       <p id="duel-loading" class="lobby-desc" role="status" hidden></p>
-      </div><section class="adc-career-board" id="lobby-career"></section><section class="adc-recruits" id="lobby-recruits"></section>`;
-    if(lead) $('lobby-card').append(cardFront(lead,state.owned[lead.id]?.n||1));
+      <div id="lobby-rank" class="adc-rank"></div><div class="adc-rivals" id="lobby-rivals"></div>
+      <section class="adc-target" id="lobby-target" aria-label="Prochaine récompense et carte visée"></section>
+      </section>
+      <aside class="qg-operation" aria-label="Progression et recrutement">
+      <section class="adc-career-board" id="lobby-career"></section><section class="adc-recruits" id="lobby-recruits" tabindex="-1" aria-label="Bureau de recrutement"></section>
+      </aside>`;
     const select=mk('select'); select.setAttribute('aria-label','Niveau de l’arène');
     P.LEVELS.forEach((r,i)=>{const o=mk('option',i>P.unlocked(state.career)?`${r.name} (${r.min} points requis)`:r.name);o.value=i;o.disabled=i>P.unlocked(state.career);select.append(o);});
     select.value=state.career.level;
@@ -167,7 +172,10 @@
       $('lobby-rank').append(mk('small',`✦ Emblème ${state.career.emblem}`,'adc-emblem'));
     $('lobby-team').replaceChildren(...group.map(({card:c,loan},i)=>{
       const p=mk('div',null,'adc-lobby-unit');p.dataset.index=i;
-      p.append(mk('span',i===0?'Tête':`Réserve ${i}`),mk('b',c.name),mk('small',format(c)+(loan?' · prêt':' ')));return p;
+      const art=mk('div',null,'qg-squad-card');art.setAttribute('aria-hidden','true');art.append(cardFront(c,state.owned[c.id]?.n||1));
+      const base=mk('div',null,'qg-podium');base.setAttribute('aria-hidden','true');
+      const label=mk('span',(i===0?'Tête d’équipe':`Réserve ${i}`)+(loan?' · prêt':''),'qg-unit-role');
+      p.append(label,art,base,mk('b',c.name),mk('small',format(c)));return p;
     }));
     const rival=mk('select');rival.setAttribute('aria-label','Choisir une escouade rivale');
     P.STANCES.forEach((x,i)=>{const o=mk('option',x.name);o.value=i;rival.append(o);});
@@ -193,5 +201,15 @@
     $('pick-card').onclick=edit;
     targetStatus($('lobby-target'));careerBoard($('lobby-career'));recruits($('lobby-recruits'));
   }
+  document.querySelectorAll('button[data-qg-target]').forEach(control=>{
+    control.addEventListener('click',()=>{
+      if(control.hasAttribute('data-qg-edit')) return $('pick-card')?.click();
+      const target=$(control.dataset.qgTarget);
+      if(!target) return;
+      target.focus({preventScroll:true});
+      if(control.hasAttribute('data-qg-home')) window.scrollTo({top:0,behavior:'instant'});
+      else target.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  });
   window.AdcLobby={render,form,format,aimFor,offerPath,doRecruit};
 })();
