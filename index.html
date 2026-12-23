@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>ANIME DESTINY CARD · Édition Tactique</title>
 <link rel="stylesheet" href="style_1.css">
+<link rel="stylesheet" href="duel.css">
 </head>
 <body>
 <div class="container" id="hub">
   <header class="hud-top">
     <div class="brand-box">
       <h1>ANIME <b>DESTINY</b> CARD</h1>
-      <div class="sub">⚡ Forge ton deck · Défie le destin</div>
+      <div class="sub">⚡ Choisis ta carte · Défie le bot</div>
     </div>
     <div class="stats-bar">
       <div id="s-total" class="stat-pill"></div>
-      <div id="s-adv" class="stat-pill"></div>
+      <div id="s-duel" class="stat-pill"></div>
       <div id="s-cr" class="stat-pill"></div>
       <div id="s-ds" class="stat-pill"></div>
     </div>
@@ -34,41 +35,79 @@
   <nav class="tabs">
     <button type="button" data-panel="p-shop">🛒 Boutique</button>
     <button type="button" data-panel="p-tr">🏆 Succès</button>
-    <button type="button" id="sv">💾 Sauvegarder</button>
+    <button type="button" data-panel="p-save">💾 Sauvegarde</button>
   </nav>
 
   <section class="daily">
     <button id="daily" type="button">🎁 TIRAGE QUOTIDIEN</button>
     <div id="daily-s" class="daily-s"></div>
     <button id="paid" type="button"></button>
-    <button class="idot" id="idot" type="button" aria-label="Probabilités et effets">i</button>
+    <button class="idot" id="idot" type="button" aria-label="Probabilités des tirages">i</button>
   </section>
 </div>
 
-<!-- PAGE DÉDIÉE À L'AVENTURE EN COURS -->
-<div id="adv-page" hidden aria-live="polite">
-  <div class="adv-wrap">
-    <div class="adv-topbar">
-      <div class="adv-arc" id="adv-arc"></div>
-      <div class="adv-prog" id="adv-prog"></div>
+<section id="duel-screen" class="adc-arena" aria-labelledby="duel-title" hidden>
+  <header class="adc-arena-header">
+    <span class="adc-arena-mark" aria-hidden="true">✧</span>
+    <div class="adc-arena-brand">
+      <p class="sub">Anime Destiny Card</p>
+      <h1 id="duel-title" tabindex="-1">Arène de duel</h1>
     </div>
-    <div id="quest" class="adv-stage"></div>
-    <div id="adv-hud" class="adv-status"></div>
+    <span class="adc-mode">1 contre 1 <i></i> BOT</span>
+  </header>
+  <div class="adc-field">
+    <div class="adc-duel-phase"><span id="duel-round"></span><p class="adc-turn" id="duel-turn" role="status"></p></div>
+    <span class="adc-versus" aria-hidden="true"><b>VS</b></span>
+    <div class="adc-arena-grid" id="duel-fighters"></div>
   </div>
-</div>
+  <section class="adc-command" aria-label="Commandes du duel">
+    <div class="adc-command-title"><h2>Commandes</h2><span id="duel-type"></span></div>
+    <p class="adc-loading" id="duel-replay-status" role="status" hidden></p>
+    <div class="adc-actions" id="duel-actions">
+      <button type="button" class="act" data-action="basic"><span class="adc-action-icon" aria-hidden="true">↗</span><span class="adc-action-kind">Attaque</span><strong></strong><small>Charge +1</small></button>
+      <button type="button" class="act" data-action="guard"><span class="adc-action-icon" aria-hidden="true">◇</span><span class="adc-action-kind">Garde</span><strong></strong><small>Charge +3</small></button>
+      <button type="button" class="act" data-action="feint"><span class="adc-action-icon" aria-hidden="true">↪</span><span class="adc-action-kind">Feinte</span><strong></strong><small>Ignore la garde</small></button>
+      <button type="button" class="act" data-action="counter"><span class="adc-action-icon" aria-hidden="true">↶</span><span class="adc-action-kind">Riposte</span><strong></strong><small>Retourne 4 dégâts</small></button>
+      <button type="button" class="act" data-action="tactic"><span class="adc-action-icon" aria-hidden="true">◆</span><span class="adc-action-kind">Manœuvre</span><strong></strong><small>Effet de style</small></button>
+      <button type="button" class="act" data-action="special"><span class="adc-action-icon" aria-hidden="true">✦</span><span class="adc-action-kind">Signature</span><strong></strong><small>Effet signature</small></button>
+    </div>
+    <p class="adc-tip">1 commande par tour. Dégâts prévus avant de jouer. <span id="duel-effect-rule"></span></p>
+    <details class="adc-stat-help"><summary>Règles et effets</summary>
+      <p>35 PV chacun, sans avantage de rareté. Le deuxième reçoit 2 concentrations. Maximum : 3 concentrations.</p>
+      <ul><li><b>Attaque</b> : 6 dégâts et +1 concentration.</li><li><b>Garde</b> : +3 concentrations et divise le prochain coup par deux. Deux gardes par duel.</li><li><b>Feinte</b> : 1 concentration. Fait 8 dégâts à travers une garde, sinon 4. Déjoue aussi la riposte.</li><li><b>Riposte</b> : 1 concentration. Réduit le prochain coup de 2, puis renvoie 4 dégâts si ta carte survit. Incompatible avec la garde.</li><li><b>Manœuvre</b> : 2 concentrations. <span id="duel-tactic-rule"></span></li><li><b>Signature</b> : 3 concentrations. <span id="duel-special-rule"></span></li></ul>
+    </details>
+    <div class="adc-arena-end" id="duel-end" hidden><button class="btn-go" type="button" id="duel-replay">Rejouer</button><button class="btn-sec" type="button" id="duel-home">Retour au QG</button></div>
+    <button class="btn-sec adc-arena-exit" type="button" id="duel-exit">Quitter le duel</button>
+  </section>
+  <section class="log2 adc-arena-log" aria-labelledby="duel-log-title">
+    <h2 id="duel-log-title">Dernières actions</h2><ol id="duel-log"></ol>
+  </section>
+</section>
 
-<div id="p-shop" class="panel" hidden><h2>Boutique</h2><div id="shop" class="shop"></div></div>
+<div id="p-shop" class="panel" hidden><h2>Boutique</h2><p class="adc-shop-note">Les bonus s’appliquent uniquement aux tirages supplémentaires, jamais aux duels.</p><div id="shop" class="shop"></div></div>
 <div id="p-tr" class="panel" hidden><h2>Succès</h2><div id="trs" class="shop"></div></div>
+<div id="p-save" class="panel" hidden><h2>Sauvegarde</h2>
+  <p class="adc-shop-note">La progression est gardée dans ce navigateur. Exporte-la avant de changer de navigateur ou d’adresse.</p>
+  <div class="adc-save-actions"><button type="button" class="btn-go" id="sv">Sauvegarder ici</button><button type="button" class="btn-sec" id="save-export">Exporter le fichier</button></div>
+  <div class="adc-save-actions"><button type="button" class="btn-sec" id="save-select">Choisir un fichier JSON</button><input type="file" id="save-import" accept=".json,application/json" hidden></div>
+  <p class="adc-shop-note" id="save-status" role="status"></p>
+  <div class="adc-save-actions" id="save-review" hidden><button type="button" class="btn-go" id="save-commit">Remplacer la sauvegarde locale</button><button type="button" class="btn-sec" id="save-cancel">Annuler</button></div>
+</div>
 <div id="toast" class="toast" hidden></div>
 
 <script id="adc-core" src="script_1.js"></script>
 
 <script src="pool_data.js"></script>
+<script src="save-game.js"></script>
+<script src="duel-engine.js"></script>
+<script src="duel-canon.js"></script>
+<script src="duel-art.js"></script>
 <script src="engine_1.js"></script>
 <script src="engine_2.js"></script>
 <script src="engine_3.js"></script>
-<script src="engine_4.js"></script>
+<script src="duel-ui.js"></script>
 <script src="engine_5.js"></script>
+<script src="save-ui.js"></script>
 
 <link rel="stylesheet" href="style_2.css">
 

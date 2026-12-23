@@ -705,6 +705,7 @@ rolo_lamperouge_code_geass:'https://shikimori.one/system/characters/original/777
 };
 const IMGB='https://s4.anilist.co/file/anilistcdn/character/large/';Object.keys(IMG).forEach(k=>{if(typeof IMG[k]==='string'&&IMG[k][0]==='~')IMG[k]=IMGB+IMG[k].slice(1);});
 
+const DUEL_BASE_ART=Object.freeze({...IMG});
 window.ADC&&ADC.applyImg(IMG,byId,state);
 
 function hs(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return Math.abs(h);}
@@ -720,72 +721,47 @@ function portrait(c){
 const PK={common:40,rare:52,epic:57,prime:62,nemesis:72,vega:82,supernova:92}, SK={atk:'F',dod:'R',def:'C',mag:'S',mdef:'L'};
 const _st={};
 const TW=[1,.82,.6], ROLES={atk:['Assaillant','⚔️'],mag:['Mage','🔮'],def:['Rempart','🛡️'],mdef:['Sage','🌀'],dod:['Spectre','💨']};
-function stats(c){
-  if(_st[c.id]) return _st[c.id];
+function stats(c){return _st[c.id]||(_st[c.id]=computeStats(c));}
+function computeStats(c){
   const o={}, P=PK[c.rarity];
   for(const k in SK){
     const t=c.tags.indexOf(SK[k]), j=hs(c.id+k)%7-3;
     o[k]=Math.max(4,Math.min(100,Math.round(P*(t<0?.3:(TW[t]||.3))+j)));
   }
-  return _st[c.id]=o;
+  return o;
 }
 function role(c){const v=stats(c);let b='atk';for(const k in v)if(v[k]>v[b])b=k;return {k:b,n:ROLES[b][0],i:ROLES[b][1]};}
-const AFF_O={yuno_star:[5,1],asta_star:[1,5],noelle_star:[4,2],mereoleona:[2,3],gabimaru:[2,4],madara:[1,5],itachi:[2,5],johan:[0,5],zeta_deku:[1,5],subaru_glutonny:[1,4],subaru_rare:[1,3],light:[2,3],gojo_prime:[4,2],asta_prime:[1,4]};
-function aff(c){
-  const o=AFF_O[c.id]; if(o) return {b:o[0],c:o[1]};
-  if(c.rarity==='supernova') return {b:5,c:5};
-  const t=c.tags, h=x=>t.includes(x)?1:0, r=c.rarity;
-  const bo={common:0,rare:1,epic:1,prime:1,nemesis:0,vega:2}[r], cap={common:2,rare:3,epic:3,prime:4,nemesis:3,vega:4}[r];
-  return {b:Math.min(cap,h('S')+h('L')+h('C')+bo), c:Math.min(r==='nemesis'?5:cap,h('F')+h('R')+h('C')+bo+(r==='nemesis'?2:0))};
-}
-
 const GK={atk:['Attaque','#ef4444'],dod:['Esquive','#22c55e'],def:['Défense','#3b82f6'],mdef:['Défense magique','#06b6d4'],mag:['Attaque magique','#a855f7']};
-const gauge=(k,v)=>`<div class="gz">${GK[k][0]}</div><div class="gb" style="--gc:${GK[k][1]}"><i style="width:${v}%"></i></div>`;
-const stars=(n,col)=>`<b class="sts"><span style="color:${col}">${'★'.repeat(n)}</span><span class="st0">${'★'.repeat(5-n)}</span></b>`;
 const SI={atk:'⚔️',mag:'🔮',def:'🛡️',mdef:'🌀',dod:'💨'};
 function backHTML(c,n){
-  const v=stats(c), a=aff(c), r=role(c);
+  const v=stats(c), r=role(c);
   const row=k=>`<div class="sr"><span class="sl"><em>${SI[k]}</em>${GK[k][0]}</span><b class="sv">${v[k]}</b></div><div class="sb${k===r.k?' top':''}" style="--gc:${GK[k][1]};--w:${v[k]}%"><i></i></div>`;
-  return `<div class="card-body bk"><div class="bk-h"><div><div class="bk-n">${c.name}</div><div class="bk-a">${c.anime}</div></div><span class="bk-r">${r.i} ${r.n}</span></div><div class="bk-p">Passif : +10 % ${GK[r.k][0].toLowerCase()} en aventure</div>${['atk','mag','def','mdef','dod'].map(row).join('')}<div class="bk-sep"></div><div class="af"><span>✨ Bénédictions</span>${stars(a.b,'#fbbf24')}</div><div class="af"><span>☠️ Malédictions</span>${stars(a.c,'#c084fc')}</div><button class="btn-go${state.sel===c.id?' equipped':''}" data-play type="button" style="width:100%">${state.sel===c.id?'Carte équipée ✓':'Équiper'}</button></div>`;
+  return `<div class="card-body bk"><div class="bk-h"><div><div class="bk-n">${c.name}</div><div class="bk-a">${c.anime}</div></div><span class="bk-r">${r.i} ${r.n}</span></div><div class="bk-p">Profil : ${GK[r.k][0].toLowerCase()} dominante · Stats de collection, hors duel</div>${['atk','mag','def','mdef','dod'].map(row).join('')}<button class="btn-go${state.sel===c.id?' equipped':''}" data-play type="button" style="width:100%">${state.sel===c.id?'Carte équipée ✓':'Équiper'}</button></div>`;
 }
-function face(c,n,back){
-  if(!back) return `<div class="fr"><div class="portrait-box">${IMG[c.id]?`<img data-c="${c.id}" src="${IMG[c.id]}" alt="${c.name}" decoding="async" loading="lazy" onerror="this.remove();this.parentElement.classList.add('image-missing')">`:portrait(c)}<div class="shade"></div></div><div class="card-frame-fx"></div><span class="gem">${RICON[c.rarity]}</span>${n>1?`<span class="count">×${n}</span>`:''}<div class="card-body"><div class="anime-tag">${c.anime}</div><div class="name">${c.name}</div><div class="desc">${c.desc}</div></div></div>`;
+function face(c,n,back,readyImage=false){
+  if(!back) return `<div class="fr"><div class="portrait-box">${readyImage?'':IMG[c.id]?`<img data-c="${c.id}" src="${IMG[c.id]}" alt="${c.name}" decoding="async" loading="lazy" onerror="this.parentElement.classList.add('image-missing');this.remove()">`:portrait(c)}<div class="shade"></div></div><div class="card-frame-fx"></div><span class="gem">${RICON[c.rarity]}</span>${n>1?`<span class="count">×${n}</span>`:''}<div class="card-body"><div class="anime-tag">${c.anime}</div><div class="name">${c.name}</div><div class="desc">${c.desc}</div></div></div>`;
   return backHTML(c,n);
 }
-function card(c,n){
+function cardFront(c,n,image){
   const el=document.createElement('article');
-  el.className='card '+c.rarity+(state.sel===c.id?' sel':'');
-  let bk=false; el.innerHTML=face(c,n,false);
+  el.className='card '+c.rarity;
+  el.innerHTML=face(c,n,false,!!image);
+  if(image){
+    image.dataset.c=c.id; image.alt=c.name;
+    el.querySelector('.portrait-box').prepend(image);
+  }
+  return el;
+}
+function card(c,n){
+  const el=cardFront(c,n);
+  if(state.sel===c.id) el.classList.add('sel');
+  let bk=false;
   el.onclick=e=>{
     if(e.target.hasAttribute&&e.target.hasAttribute('data-play')){
-      state.sel=c.id; save(); ui(); if(!run) renderLobby(); return;
+      state.sel=c.id; save(); ui(); renderLobby(); return;
     }
     el.style.transform='rotateY(90deg)';
     setTimeout(()=>{bk=!bk;el.innerHTML=face(c,n,bk);el.style.transform='';},150);
   };
   return el;
 }
-
-/* ===== EFFETS VISUELS PLEIN ÉCRAN ===== */
-const fx=(c,t,sub)=>{
-  const e=document.createElement('div'); e.className='fxo '+c;
-  if(t) e.innerHTML=`<b>${t}</b>${sub?`<small>${sub}</small>`:''}`;
-  document.body.appendChild(e); setTimeout(()=>e.remove(),c==='hu'||c==='he'?900:1550);
-};
-const shk=()=>{
-  const k=run?$('adv-page'):$('hub'); if(!k) return;
-  k.classList.remove('shk'); void k.offsetWidth; k.classList.add('shk');
-};
-
-/* ===== DESTIN : UN SEUL TIRAGE PAR ÉTAPE, CHAÎNES DÉGRESSIVES ===== */
-const pick=(T,ex)=>{
-  const ks=Object.keys(T).filter(k=>!ex.includes(k));
-  if(!ks.length) return null;
-  let r=Math.random()*ks.reduce((a,k)=>a+T[k][1],0);
-  for(const k of ks){r-=T[k][1];if(r<=0)return k;}
-  return ks[0];
-};
-const affR=()=>{const a=run&&run.card?aff(run.card):{b:0,c:0};return {b:Math.min(5,a.b+((run&&run.xs)||0)),c:a.c};};
-const chainN=k=>run.ch&&run.ch.k===k?run.ch.n:0;
-const setCh=k=>{run.ch=k?{k,n:chainN(k)+1}:{k:null,n:0};if(k==='b'&&run.ch.n>=2)state.ch2=1;return k;};
-const pDest=(k,base)=>base*(1+(k==='b'?.08:.06)*affR()[k])*Math.pow(DEST.decay,chainN(k));
