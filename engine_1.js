@@ -74,22 +74,22 @@ function reveal(c,dup){
 
 const fresh=()=>({owned:{},adv:0,sel:null,cr:0,sh:{bg:0,luck:0,rare:0,nemesis:0,vie:0,cred:0},tr:{},bn:0,rc:{},dd:0,ds:0,dm:0});
 const DUP={common:10,rare:30,epic:60,prime:100,vega:300,nemesis:500,supernova:1000};
-let rawSave=null, saveReadable=true;
+let rawSave=null, saveReadable=true, baselineSave=null;
 try {
-  const text=localStorage.getItem(SAVE_KEY);
+  const text=localStorage.getItem(SAVE_KEY);baselineSave=text;
   if(text!==null){
     const inspected=AdcSave.inspect(text);
     if(inspected.error) saveReadable=false;
     else rawSave=inspected.data;
   }
 } catch(e) { saveReadable=false; }
-// Les anciennes parties gardent leurs cartes, crédits et progression. Le catalogue
-// complet reste disponible uniquement dans les nouvelles parties de test.
+// Même clé : une collection existante reste intacte. Les nouveaux joueurs ont trois recrues.
 let state=AdcSave.migrate(saveReadable ? rawSave : null,fresh());
+state.career=AdcCareer.normalize(state.career);
 if(!rawSave||!saveReadable){
-  POOL.forEach(c=>{state.owned[c.id]={n:1};});
-  state.sel='yuno_star';
-  state.cr=99999;
+  AdcCareer.STARTERS.forEach(id=>{state.owned[id]={n:1};});
+  state.sel=AdcCareer.STARTERS[0];
+  state.career.squad=[...AdcCareer.STARTERS];
 }
 
 const $=id=>document.getElementById(id);
@@ -97,7 +97,14 @@ const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const fmt=n=>String(Math.round(n*10)/10).replace('.',',');
 const save=()=>{
   if(!saveReadable) return false; // Ne jamais écraser une sauvegarde illisible.
-  try { localStorage.setItem(SAVE_KEY,JSON.stringify(state)); return true; }
+  try {
+    if(localStorage.getItem(SAVE_KEY)!==baselineSave)return false;
+    const next=JSON.stringify(state);localStorage.setItem(SAVE_KEY,next);baselineSave=next;return true;
+  }
   catch(e) { return false; }
 };
+addEventListener('storage', e=>{
+  if(e.key===SAVE_KEY&&e.newValue!==baselineSave&&document.getElementById('toast'))
+    toast('Progression modifiée dans un autre onglet. Recharge cette page avant de continuer.');
+});
 const byId=Object.fromEntries(POOL.map(c=>[c.id,c]));

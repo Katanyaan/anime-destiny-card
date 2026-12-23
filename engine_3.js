@@ -1,24 +1,5 @@
 /* QG, résultats et succès. */
-function renderLobby(){
-  const lobby=$('lobby');
-  const c=byId[state.sel]&&state.owned[state.sel] ? byId[state.sel] : null;
-  lobby.innerHTML=`<div class="lobby-card-slot" id="lobby-card"></div>
-    <div class="lobby-info">
-      <span class="lobby-kicker">⚔️ Duel 1 contre 1</span>
-      <div class="lobby-title" id="lobby-champion"></div>
-      <p class="lobby-desc">Choisis une carte de ta collection. Le bot tire la sienne au hasard parmi les cartes de base. Une action par tour, jusqu’au KO.</p>
-      <div class="lobby-actions">
-        <button class="btn-go" id="go" type="button">⚡ Jouer contre le bot</button>
-        <button class="btn-sec" id="pick-card" type="button">🃏 ${c?'Changer de carte':'Choisir une carte'}</button>
-      </div>
-      <p id="duel-loading" class="lobby-desc" role="status" hidden></p>
-    </div>`;
-  $('lobby-champion').textContent=c?`${c.name} · ${c.anime}`:'Choisis une carte';
-  if(c) $('lobby-card').appendChild(card(c,state.owned[c.id].n));
-  $('go').disabled=!c;
-  $('go').onclick=()=>window.AdcArena.open(c);
-  $('pick-card').onclick=()=>$('coltab').click();
-}
+function renderLobby(){ window.AdcLobby.render(); }
 
 const DRAW_ITEMS = [
   { id:'luck', name:'Lueur d’Espoir', price:1000, max:1, desc:'Double le poids des raretés au-dessus de Commune lors du prochain tirage supplémentaire.' },
@@ -51,6 +32,8 @@ const TR=[
   {id:'t6',m:'Bronze',c:'bz',n:'Faire un tirage quotidien',ok:()=>!!state.dd},
   {id:'t7',m:'Argent',c:'ag',n:'Tenir une série de 7 jours de tirage quotidien',ok:()=>(state.dm||0)>=7},
   {id:'duel-1',m:'Bronze',c:'bz',n:'Gagner un duel contre le bot',ok:()=>state.duel.wins>=1},
+  {id:'arena-division',m:'Argent',c:'ag',n:'Ouvrir la Division de l’arène',ok:()=>state.career.points>=2},
+  {id:'arena-sommet',m:'Or',c:'au',n:'Atteindre le Sommet de l’arène',ok:()=>state.career.points>=5},
   {id:'duel-10',m:'Argent',c:'ag',n:'Gagner 10 duels contre le bot',ok:()=>state.duel.wins>=10},
   {id:'t11',m:'Bronze',c:'bz',n:'Posséder 25 cartes différentes',ok:()=>nb()>=25},
   {id:'t12',m:'Argent',c:'ag',n:'Posséder 60 cartes différentes',ok:()=>nb()>=60},

@@ -11,7 +11,7 @@
   function migrate(raw, defaults) {
     const data = obj(raw);
     const parsed = { ...defaults, ...data, owned: { ...obj(data.owned) }, sh: { ...defaults.sh, ...obj(data.sh) },
-      rc: { ...obj(data.rc) }, tr: { ...obj(data.tr) }, duel: { wins: count(data.duel?.wins), losses: count(data.duel?.losses) } };
+      career: { ...obj(data.career) }, rc: { ...obj(data.rc) }, tr: { ...obj(data.tr) }, duel: { wins: count(data.duel?.wins), losses: count(data.duel?.losses) } };
     if (!(data.saveVersion >= VERSION)) {
       parsed.sh.nemesis = count(parsed.sh.nemesis) + count(parsed.sh.dark);
       delete parsed.sh.dark;

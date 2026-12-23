@@ -12,7 +12,7 @@
   <header class="hud-top">
     <div class="brand-box">
       <h1>ANIME <b>DESTINY</b> CARD</h1>
-      <div class="sub">⚡ Choisis ta carte · Défie le bot</div>
+      <div class="sub">⚡ Forme ton trio · Défie l’arène</div>
     </div>
     <div class="stats-bar">
       <div id="s-total" class="stat-pill"></div>
@@ -27,12 +27,13 @@
   <button class="coltab" id="coltab" type="button">
     <div>
       <span>🗂️ COLLECTION COMPLÈTE</span>
-      <span class="col-sub" id="col-sub">Parcourir les cartes par rareté et choisir ton champion</span>
+      <span class="col-sub" id="col-sub">Parcourir les cartes et choisir ta tête d’équipe</span>
     </div>
     <span style="font-size:1.3rem">▸</span>
   </button>
 
   <nav class="tabs">
+    <button type="button" id="open-album">Album par séries</button>
     <button type="button" data-panel="p-shop">🛒 Boutique</button>
     <button type="button" data-panel="p-tr">🏆 Succès</button>
     <button type="button" data-panel="p-save">💾 Sauvegarde</button>
@@ -53,14 +54,26 @@
       <p class="sub">Anime Destiny Card</p>
       <h1 id="duel-title" tabindex="-1">Arène de duel</h1>
     </div>
-    <span class="adc-mode">1 contre 1 <i></i> BOT</span>
+    <span class="adc-mode" id="duel-mode">3 contre 3 <i></i> BOT</span>
+    <button class="adc-sound" id="duel-sound" type="button" aria-label="Son du combat" aria-pressed="false" title="Son du combat">Son : non</button>
   </header>
   <div class="adc-field">
-    <div class="adc-duel-phase"><span id="duel-round"></span><p class="adc-turn" id="duel-turn" role="status"></p></div>
+    <div class="adc-duel-phase"><span id="duel-round"></span><p class="adc-turn" id="duel-turn" role="status" tabindex="-1"></p></div>
     <span class="adc-versus" aria-hidden="true"><b>VS</b></span>
     <div class="adc-arena-grid" id="duel-fighters"></div>
+    <div class="adc-reserves" id="duel-reserves"></div>
+    <p id="duel-event" class="adc-event" role="status"></p>
   </div>
-  <section class="adc-command" aria-label="Commandes du duel">
+  <section id="duel-intro" class="adc-intro" aria-label="Présentation du duel" hidden>
+    <span class="adc-intro-caption">✦ &nbsp; AVANT LE PREMIER COUP &nbsp; ✦</span>
+    <h2>À toi d’ouvrir le duel</h2>
+    <p id="duel-intro-note"></p>
+    <p id="duel-intro-rival"></p>
+    <p id="duel-intro-contract"></p>
+    <p id="duel-intro-reward"></p>
+    <div><button class="btn-go" type="button" id="duel-start">Entrer dans l’arène</button><button class="btn-sec" type="button" id="duel-back">Retour</button></div>
+  </section>
+  <section class="adc-command" id="duel-command" aria-label="Commandes du duel">
     <div class="adc-command-title"><h2>Commandes</h2><span id="duel-type"></span></div>
     <p class="adc-loading" id="duel-replay-status" role="status" hidden></p>
     <div class="adc-actions" id="duel-actions">
@@ -71,15 +84,18 @@
       <button type="button" class="act" data-action="tactic"><span class="adc-action-icon" aria-hidden="true">◆</span><span class="adc-action-kind">Manœuvre</span><strong></strong><small>Effet de style</small></button>
       <button type="button" class="act" data-action="special"><span class="adc-action-icon" aria-hidden="true">✦</span><span class="adc-action-kind">Signature</span><strong></strong><small>Effet signature</small></button>
     </div>
-    <p class="adc-tip">1 commande par tour. Dégâts prévus avant de jouer. <span id="duel-effect-rule"></span></p>
+    <div class="adc-assists" id="duel-assists"></div>
+    <p class="adc-tip">1 action par tour. Touche une réserve pour faire un relais. <span id="duel-effect-rule"></span></p>
     <details class="adc-stat-help"><summary>Règles et effets</summary>
-      <p>35 PV chacun, sans avantage de rareté. Le deuxième reçoit 2 concentrations. Maximum : 3 concentrations.</p>
-      <ul><li><b>Attaque</b> : 6 dégâts et +1 concentration.</li><li><b>Garde</b> : +3 concentrations et divise le prochain coup par deux. Deux gardes par duel.</li><li><b>Feinte</b> : 1 concentration. Fait 8 dégâts à travers une garde, sinon 4. Déjoue aussi la riposte.</li><li><b>Riposte</b> : 1 concentration. Réduit le prochain coup de 2, puis renvoie 4 dégâts si ta carte survit. Incompatible avec la garde.</li><li><b>Manœuvre</b> : 2 concentrations. <span id="duel-tactic-rule"></span></li><li><b>Signature</b> : 3 concentrations. <span id="duel-special-rule"></span></li></ul>
+      <p>Gagne avec trois KO. La première carte encore debout remplace un KO. Deux relais volontaires par équipe : un relais consomme ton tour, mais donne 1 concentration et 2 de protection à la carte qui entre. Chaque carte garde sa concentration sur le banc. Un appui de réserve prend un tour et 1 concentration de l’actif ; chaque réserve peut intervenir une fois. Maximum : 3 concentrations.</p>
+      <ul><li><b>Attaque</b> : fait des dégâts et gagne 1 concentration.</li><li><b>Garde</b> : +3 concentrations et divise le prochain coup par deux. Deux gardes par duel.</li><li><b>Feinte</b> : 1 concentration. Plus de dégâts contre une garde. Déjoue aussi la riposte.</li><li><b>Riposte</b> : 1 concentration. Réduit le prochain coup de 2, puis renvoie 4 dégâts si ta carte survit. Incompatible avec la garde.</li><li><b>Manœuvre</b> : 2 concentrations. <span id="duel-tactic-rule"></span></li><li><b>Signature</b> : 3 concentrations. <span id="duel-special-rule"></span></li></ul>
     </details>
-    <div class="adc-arena-end" id="duel-end" hidden><button class="btn-go" type="button" id="duel-replay">Rejouer</button><button class="btn-sec" type="button" id="duel-home">Retour au QG</button></div>
-    <button class="btn-sec adc-arena-exit" type="button" id="duel-exit">Quitter le duel</button>
+    <div id="duel-tally" class="adc-tally" hidden></div>
+    <div class="adc-arena-end" id="duel-end" hidden><button class="btn-go" type="button" id="duel-replay">Prochain combat</button><button class="btn-sec" type="button" id="duel-home">Retour au QG</button></div>
+    <button class="btn-sec adc-arena-exit" type="button" id="duel-exit">Pause · Retour au QG</button>
+    <span id="duel-saved" role="status"></span>
   </section>
-  <section class="log2 adc-arena-log" aria-labelledby="duel-log-title">
+  <section class="log2 adc-arena-log" id="duel-log-panel" aria-labelledby="duel-log-title">
     <h2 id="duel-log-title">Dernières actions</h2><ol id="duel-log"></ol>
   </section>
 </section>
@@ -100,11 +116,16 @@
 <script src="pool_data.js"></script>
 <script src="save-game.js"></script>
 <script src="duel-engine.js"></script>
+<script src="arena-career.js"></script>
+<script src="arena-resume.js"></script>
 <script src="duel-canon.js"></script>
 <script src="duel-art.js"></script>
 <script src="engine_1.js"></script>
 <script src="engine_2.js"></script>
 <script src="engine_3.js"></script>
+<script src="arena-lobby.js"></script>
+<script src="arena-album.js"></script>
+<script src="arena-sound.js"></script>
 <script src="duel-ui.js"></script>
 <script src="engine_5.js"></script>
 <script src="save-ui.js"></script>
