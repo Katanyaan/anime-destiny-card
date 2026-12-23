@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="deck" x1="450" y1="54" x2="450" y2="701" gradientUnits="userSpaceOnUse"><stop stop-color="#172131"/><stop offset=".48" stop-color="#0a1928"/><stop offset="1" stop-color="#112e49"/></linearGradient>
+  <linearGradient id="edge" x1="450" y1="55" x2="450" y2="685" gradientUnits="userSpaceOnUse"><stop stop-color="#b86c55"/><stop offset=".45" stop-color="#4e7094"/><stop offset=".55" stop-color="#3b759c"/><stop offset="1" stop-color="#64d6ff"/></linearGradient>
+  <pattern id="slots" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0V29" stroke="#72a5cc" stroke-opacity=".09"/></pattern>
+  <radialGradient id="n" cx=".5" cy=".85" r=".65"><stop stop-color="#258ccc" stop-opacity=".24"/><stop offset="1" stop-color="#258ccc" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path fill="#0a1320" d="M0 0h900v750H0z"/>
+ <path fill="#122337" stroke="#365270" d="M128 10H772L887 163v416L760 738H140L13 579V163Z"/>
+ <path fill="#172638" stroke="#1f3a50" stroke-width="12" d="M151 33H750l112 143v387L735 711H166L39 563V176Z"/>
+ <path fill="url(#deck)" stroke="url(#edge)" stroke-width="5" d="M172 60h555l115 130v357L716 684H184L58 547V190Z"/>
+ <path fill="url(#n)" d="M172 60h555l115 130v357L716 684H184L58 547V190Z"/>
+ <path fill="url(#slots)" d="M172 60h555l115 130v357L716 684H184L58 547V190Z"/>
+ <path d="M184 79h531l109 124v331L704 665H196L76 534V203Z" stroke="url(#edge)" stroke-opacity=".56" stroke-width="2"/>
+ <path d="M77 364h746m-746 23h746m-669-130h592m-627 245h662" stroke="#6293bd" stroke-opacity=".23" stroke-width="1"/>
+ <path d="M144 143H45l26-32h105M43 206H0m0 369h49m30-32H0m759-400h97l-26-32H725m130 95h45m-49 369h49m-79-32h79" stroke="#355775" stroke-width="3"/>
+ <path d="m44 183 59-74m752 74-59-74" stroke="#fd9873" stroke-width="10" opacity=".14"/>
+ <path d="m44 183 59-74m752 74-59-74" stroke="#ffa482" stroke-width="3" opacity=".85"/>
+ <path d="m49 570 79 91m723-91-79 91" stroke="#48bcff" stroke-width="16" opacity=".14"/>
+ <path d="m49 570 79 91m723-91-79 91" stroke="#62d7ff" stroke-width="4"/>
+ <path d="M412 645h76m-51-12h26M412 105h76" stroke="#a3d9ff" stroke-opacity=".44" stroke-width="2" stroke-dasharray="7 6"/>
+ <circle cx="450" cy="375" r="73" stroke="#669bc0" stroke-opacity=".22" stroke-width="2"/><circle cx="450" cy="375" r="53" stroke="#669bc0" stroke-opacity=".19" stroke-dasharray="5 6"/>
+</svg>
