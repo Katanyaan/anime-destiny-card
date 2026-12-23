@@ -6,12 +6,12 @@ const E = require('../duel-engine.js');
 const C = require('../duel-canon.js');
 const S = require('../save-game.js');
 const Art = require('../duel-art.js');
-const a = { id: 'a', name: 'A', kit: { ...E.NEUTRAL, type: 'pierce' }, rarity: 'common' };
-const b = { id: 'b', name: 'B', kit: { ...E.NEUTRAL, type: 'cover' }, rarity: 'supernova' };
+const a = { id: 'a', name: 'A', kit: { ...E.NEUTRAL, type: 'pierce' } };
+const b = { id: 'b', name: 'B', kit: { ...E.NEUTRAL, type: 'cover' } };
 const duel = () => E.create(a, b);
 const take = (s, action) => E.play(s, s.turn, action, s.step);
 
-test('mêmes PV et dégâts de base quelle que soit la rareté ; compensation d’initiative', () => {
+test('socle de test neutre et compensation d’initiative', () => {
   for (const first of ['player', 'bot']) {
     const s=E.create(a,b,first), other=first==='player'?'bot':'player';
     assert.equal(s.turn,first); assert.equal(s.fighters[first].focus,0); assert.equal(s.fighters[other].focus,E.SECOND);
@@ -170,7 +170,7 @@ test('les aperçus correspondent aux résultats et le moteur reste borné sur 51
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 0x100000000;
   for (let n=0;n<512;n++) {
     const left=types[n%4], right=types[(n>>2)%4], first=n&16?'bot':'player';
-    let s=E.create({ ...a, kit: { type: left } }, { ...b, kit: { type: right } }, first);
+    let s=E.create({ ...a, kit: { type: left }, rarity: E.RARITIES[n % 7] }, { ...b, kit: { type: right }, rarity: E.RARITIES[(n >> 2) % 7] }, first);
     while (!s.winner && s.step < 96) {
       const side=s.turn, other=side==='player'?'bot':'player';
       const options=E.legal(s,side);
@@ -185,7 +185,7 @@ test('les aperçus correspondent aux résultats et le moteur reste borné sur 51
       assert.equal(next.fighters[other].hp,Math.max(0,s.fighters[other].hp-p.amount));
       assert.equal(next.turn,next.winner?null:other);
       for (const f of Object.values(next.fighters)) {
-        assert.ok(f.focus>=0 && f.focus<=E.FOCUS && f.hp>=0 && f.hp<=E.HP);
+        assert.ok(f.focus>=0 && f.focus<=E.FOCUS && f.hp>=0 && f.hp<=f.maxHp);
         assert.ok(f.guards>=0 && f.guards<=E.GUARDS && ! (f.guarding && f.counter));
       }
       s=next;
