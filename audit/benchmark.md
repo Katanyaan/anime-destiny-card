@@ -1,40 +1,36 @@
-# Benchmark de l’arène Anime Destiny Card
+# Anime Destiny Card · Du benchmark au jeu
 
-23 décembre 2026 · prototype local 1 contre 1
+23 décembre 2026 · Arène solo 3 contre 3
 
-**Le meilleur point de départ pour ADC est un duel court où la carte choisie change la stratégie, pas la quantité de PV.** Hearthstone aide à rendre le coût et le tour lisibles, Pokémon TCG Pocket montre l'intérêt d'alléger le duel sur mobile, One Piece donne un exemple d'identité centrée sur le personnage, et Marvel Snap donne une référence de rythme. ADC retient ces principes sans importer leurs decks, leurs économies ni leurs visuels.
+La V3 s'arrêtait au duel 1 contre 1, avec les mêmes PV pour tous et une seule récompense fixe. La V4 articule un duel, une amélioration de l'équipe, puis un nouvel objectif : chercher une carte précise, changer sa formation, choisir un rival et revenir au même endroit après une pause. Les règles, les animations et les récompenses sont testables localement. L'envie de revenir ne se déduit pas de ces tests : c'est le point à mesurer auprès de vrais joueurs.
 
-## Jeux comparés
-
-| Jeu | Rythme et lecture | Progression, collection et équilibre | Décision pour ADC |
+| Référence | Principe retenu | Ce qui existe dans ADC | Ce qui n'a pas été repris |
 |---|---|---|---|
-| Hearthstone [1–3] | Alternance des tours, coût visible en cristaux, ressource qui croît au fil du duel. Le deuxième joueur a une Pièce en plus. | Le parcours de récompenses donne cartes, paquets et autres gains. Le guide de reprise présente des paquets de rattrapage adaptés à la collection. La mise à jour 31.0 documente un changement de coût de 3 à 2 mana : de petits écarts de ressource sont une piste concrète d'équilibrage. | Coût avant validation, tour clairement signalé, compensation de l’initiative. Pas de mana universel ni de paquet de rattrapage : une ressource de trois points suffit ici. |
-| Pokémon TCG Pocket [4–7] | Decks de 20 cartes et règles mobiles plus courtes selon l’éditeur. Polygon décrit une porte d’entrée plus accessible au combat pour les collectionneurs. | Collection, boosters et Wonder Pick offrent une activité en dehors du duel. DeNA a annoncé plus de 100 millions de téléchargements en février 2025, total mondial de téléchargements et non nombre de joueurs actifs. | Séparer la valeur de collection de la force du combattant. Garder le tirage quotidien, les probabilités affichées et six commandes visibles sur mobile mais une seule action à la fois. Pas de Wonder Pick, d’échanges ni de monnaie payante dans cette copie. |
-| ONE PIECE CARD GAME [8–9] | Un Leader fixe le plan de jeu ; des phases nommées le structurent. Le DON!! permet de payer ou de renforcer une carte. Deux par tour, sauf un au premier tour du premier joueur. | Le Leader illustre le rôle tactique et sa valeur de Vie varie. Les compteurs d’attaque donnent des moments de réponse ; le deck de 50 cartes demande plus d’apprentissage que le duel ADC. | Une identité par carte et une garde lisible, dont la feinte est le contre. La riposte est annoncée et se prépare pendant son propre tour. Pas de réponses hors tour, de deck de 50 cartes ni de PV variables selon le protagoniste. |
-| Marvel Snap [10] | Six tours en général, deck de 12 cartes, trois zones. Les premières révélations échelonnées changent progressivement l'information. | Le guide distingue bataille classée et modes alternatifs à mises en cubes. Les zones apportent de la variété mais ajoutent des effets contextuels à apprendre. | Partie courte, révélation distincte des cartes, historique des dernières actions. Pas de zones aléatoires ni de mise classée. Inspiration de lisibilité seulement : aucun visuel emprunté. |
+| **Hearthstone** [1–2] | Le joueur voit les coûts des actions et les prochains gains. | La concentration se dépense sur des options distinctes. Le jeu annonce les dégâts réels après garde ou protection, le gain minimum de la prochaine victoire et l'ouverture de la division suivante. Le premier gain d'une division est majoré. | Pas de monnaie achetable, de passe, ni de rang perdu à la défaite. |
+| **Pokémon TCG Pocket** [3–4] | Le joueur peut viser une carte précise plutôt que subir les tirages. | Sélectionne ta cible dans l'album. Son coût et la division nécessaire sont visibles ; les crédits gagnés permettent de l'obtenir directement. Les doublons déjà détenus peuvent être convertis sans perdre le dernier exemplaire. | Pas de deuxième monnaie, de garantie de tirage cachée, ni de fenêtre limitée. |
+| **Marvel Snap** [5–6] | Une collection à compléter a besoin de repères locaux et de récompenses visibles. | L'album compte les cartes par série, montre celles qui manquent et débloque un emblème décoratif. Les rivaux se distinguent par leurs trios et par leur style, sans faire changer les règles à la volée. | Pas de mise en cubes, d'événement exclusif ou de rang public simulé. |
+| **ONE PIECE CARD GAME** [7] | Le personnage autour duquel on joue change les choix, et le coût impose une décision. | La carte active détermine manœuvre, signature et effets. Le joueur choisit l'ordre de son trio, réserve un appui à usage unique ou sacrifie un tour à un relais. La garde adverse donne une raison de changer de commande. | Pas de deck de 50 cartes, de DON!!, ni de réaction à réaliser pendant le tour adverse. |
+| **Legends of Runeterra** [8–9] | Savoir vers quelle famille de cartes on joue et pouvoir changer d'objectif. | Quatre trios rivaux, trois difficultés et leurs records personnels. Contrats au choix sans expiration ; changer de contrat conserve le progrès. Des cibles par série laissent le choix du prochain recrutement. | Pas d'histoire, d'aventure, de boss, de compte à rebours ou d'énergie qui bloque un duel. |
 
-## Choix classés
+## Décisions d'équilibrage
 
-1. **Lire l’action avant de cliquer.** Le tour, les PV, la concentration, le coût et les dégâts réels sont visibles sans quitter l'écran de combat. Garde et protection sont séparées. Le journal confirme action et dégâts ; un effet bref montre qui a joué, sans déplacer le cadrage de l’image.
-2. **Donner de vrais choix sans changer la structure du tour.** Attaquer charge un point. Garder charge plus vite mais laisse l’autre agir. À 1 concentration, une feinte contre la garde, ou une riposte prévisible contre un coup direct. À 2, la manœuvre apporte un effet qui dépend du combattant. À 3, la signature applique l’un des quatre styles. Le bot utilise les mêmes règles et n’a pas de bonus caché.
-3. **Éviter la rareté payante en combat.** Même socle de 35 PV et 6 dégâts de base. La collection garde sa progression, ses tirages et ses chances ; les crédits gagnés ne renforcent pas une carte pendant un duel.
-4. **Mesurer avant d'ajouter un classement.** Échantillon déterministe de 16 paires de styles : 10 à 14 actions, 8 victoires pour le premier camp, les six commandes utilisées. C’est une vérification de règles, pas une mesure d’équilibre en conditions réelles. Avant d’ajouter un classement, comparer les résultats de joueurs débutants et expérimentés, les abandons, le taux de choix des techniques et les victoires par ordre d’initiative.
+- La rareté change les PV et les dégâts. Les cartes proches peuvent avoir des PV voisins ; une Supernova n'est pas simplement un autre cadre. Piste plafonne les rivaux à Épique, Division à Vega et Sommet à Supernova. Le Sommet anticipe davantage au lieu de recevoir un bonus de PV caché. Ce n'est pas un classement multijoueur et la simulation ne dit pas ce qu'une personne gagnera.
+- Trois décisions que l'on peut pointer dans l'interface : décider quand charger une signature, choisir si une carte faible doit rester ou passer au banc, et garder un appui pour un échange où son effet compte. Chaque réserve peut intervenir une fois par duel.
+- Le premier tour est au joueur. La présentation ne démarre aucune attaque, puis le bot annonce sa réflexion avant d'agir. Ce temps laisse lire le résultat précédent. Les animations se font autour du cadre et peuvent être réduites via le réglage système. Le son est facultatif et coupé par défaut.
+- Le gain visible inclut le montant de base et les bonus garantis d'une première victoire ou d'une promotion. Le contrat ou le bonus pour plusieurs survivants peuvent augmenter le total. Le joueur voit le détail au résultat. Une défaite peut faire avancer un contrat sans effacer les points déjà gagnés.
 
-## Suite, si le duel plaît
+## Après le test
 
-- Priorité : trancher les variantes encore ambiguës sans écrire de pouvoir de remplacement arbitraire. Chaque carte a déjà un profil de base sourcé. Tester ensuite des matchs humains sur les quatre styles et plusieurs niveaux d’expérience.
-- Une option d’entraînement avec choix explicite de l’adversaire aiderait à reproduire les parties et à apprendre les contres. Éviter un arbre d’écrans ou des règles de deck avant d’en confirmer l’utilité.
-- Un parcours séparé *de collection* avec objectifs lisibles peut venir après. Pas d’événement scénarisé, boss ou autre retour du mode retiré. Un jeu de paquets ou des transferts d’objets entre joueurs demanderaient des règles de sauvegarde et d’équité supplémentaires.
+Demander si le premier duel explique suffisamment la garde et la signature, quelle carte le joueur vise après sa première victoire, et s'il essaie réellement une autre combinaison. Séparer la satisfaction du combat, la lisibilité des récompenses et l'envie de reprendre un autre jour. Ne pas interpréter les séries, les contrats ou les simulations comme une mesure de fidélité réelle.
 
-## Sources lues
+## Sources
 
-1. [Blizzard, guide de reprise Hearthstone](https://news.blizzard.com/en-us/article/24244450/welcome-back-to-hearthstone-a-returning-players-guide), éditeur : rattrapage et récompenses.
-2. [Hearthstone Wiki, Gameplay](https://hearthstone.wiki.gg/wiki/Gameplay), documentation communautaire : tours, mana et Pièce.
-3. [Blizzard, notes Hearthstone 31.0](https://news.blizzard.com/en-us/article/24149389/31-0-patch-notes), historique de changements, pas des chiffres d’équilibre actuels.
-4. [The Pokémon Company, présentation Pokémon TCG Pocket](https://www.pokemon.com/us/news/get-ready-to-battle-collect-and-trade-in-pokemon-trading-card-game-pocket), éditeur : 20 cartes, rythme et Wonder Pick.
-5. [DeNA, annonce des 100 millions de téléchargements](https://dena.com/intl/news/4752/), mesure annoncée par le coéditeur en février 2025.
-6. [Polygon, retour d’expérience sur les combats Pokémon Pocket](https://www.polygon.com/pokemon/473455/tcg-pocket-battling-first-time-trading-card-game/), rédaction indépendante.
-7. [VGC, couverture du jalon Pocket](https://www.videogameschronicle.com/news/pokemon-tcg-pocket-has-passed-100-million-downloads/), presse indépendante reprenant le chiffre coéditeur.
-8. [Bandai, guide de jeu ONE PIECE CARD GAME](https://en.onepiece-cardgame.com/play-guide/), documentation de l’éditeur : Leader, DON!!, étapes et vie.
-9. [Bandai, manuel officiel ONE PIECE CARD GAME](https://en.onepiece-cardgame.com/pdf/rule_manual.pdf), règle primaire : actions et réponses en combat.
-10. [Marvel, guide de démarrage Marvel Snap](https://www.marvel.com/articles/games/a-starter-guide-on-how-to-play-marvel-snap), guide officiel : tours, deck, zones et modes.
+1. [Blizzard, Festival of Legends Rewards Track Refresh](https://news.blizzard.com/en-us/article/23921501/festival-of-legends-rewards-track-refresh), exemple historique de récompenses d'étape.
+2. [Hearthstone Wiki, Gameplay](https://hearthstone.wiki.gg/wiki/Gameplay), ressources et ordre de jeu.
+3. [The Pokémon Company, A Guide to Collecting Cards and Using Wonder Picks](https://www.pokemon.com/us/features/a-guide-to-collecting-cards-and-using-wonder-picks-in-the-pokemon-trading-card-game-pocket), points et échange ciblé.
+4. [Pokémon Support, Gameplay FAQ](https://support.pokemon.com/hc/en-us/articles/30330309361172-Pok%C3%A9mon-TCG-Pocket-Gameplay-FAQ), fonctionnement des points d'extension.
+5. [Second Dinner, notes du 5 décembre 2023](https://marvelsnap.com/patch-notes-dec-05-2023/), lancement des albums.
+6. [Marvel, A Starter Guide on How to Play Marvel Snap](https://www.marvel.com/articles/games/a-starter-guide-on-how-to-play-marvel-snap), rythme et révélation d'information.
+7. [Bandai, ONE PIECE CARD GAME Play Guide](https://en.onepiece-cardgame.com/play-guide/), rôle du Leader, coûts et DON!!.
+8. [Riot Games, Region Reward Roads](https://support-legendsofruneterra.riotgames.com/hc/en-us/articles/360035562014-Region-Reward-Roads), chemins de collection historiques.
+9. [Riot Games, Parlons des quêtes](https://support-legendsofruneterra.riotgames.com/hc/fr/articles/360036067353-Parlons-des-qu%C3%AAtes), exemple de relance des quêtes. ADC n'en reprend pas la cadence.
